@@ -12,15 +12,12 @@
   --color-background-gray: #efefef;
   --color-blockquote-bg: #f9f9f9;
 
-  --color-gray-light: #f0f0f0;
-
   /* Spacing */
   --spacing-xs: 0.5rem;
   --spacing-sm: 1rem;
   --spacing-md: 2rem;
   --spacing-lg: 4rem;
   --spacing-xl: 6rem;
-  --spacing-2xl: 8rem;
 
   /* Card dimensions */
   --card-height: calc(100% - 4rem);
@@ -33,6 +30,14 @@
 
 html {
   scroll-behavior: smooth;
+}
+
+html,
+body {
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  font-family: var(--font-lato);
 }
 
 /* Shared card hover effect */
