@@ -65,8 +65,7 @@ Dieser Beitrag verwendet OAM: Logs und Metriken werden nicht doppelt
 gespeichert, Traces sind dabei, und AWS empfiehlt es innerhalb einer Region.
 
 > **Teil 1 einer Serie.** Weiter mit:
-> [Instrumenting AWS Workloads the OTel Way](/en/blog/instrumenting-aws-workloads-the-otel-way/)
-> (auf Englisch).
+> [AWS-Workloads auf die OTel-Art instrumentieren](/de/blog/instrumenting-aws-workloads-the-otel-way/).
 >
 > Dieser Beitrag entspricht dem Tag
 > [`v1.0-oam-foundation`](https://github.com/bespinian/aws-terraform-observability-bootstrap/tree/v1.0-oam-foundation)
@@ -85,8 +84,7 @@ In diesem Beitrag bauen wir eine vollständig automatisierte Lösung mit:
   den End-to-End-Fluss verifizieren und unmittelbar nach dem Erstellen eines
   neuen Accounts Daten im zentralen Account abfragen. Der Link teilt Traces
   bereits; die Workloads erzeugen sie in
-  [Teil 2](/en/blog/instrumenting-aws-workloads-the-otel-way/) (OpenTelemetry,
-  auf Englisch).
+  [Teil 2](/de/blog/instrumenting-aws-workloads-the-otel-way/) (OpenTelemetry).
 
 > Wir setzen das mit **Delegated Administration** um und stellen so sicher, dass
 > wir den Management-Account nicht für den Tagesbetrieb brauchen.
