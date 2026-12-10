@@ -130,6 +130,8 @@ module "lambda" {
   logging_log_format            = "JSON"
   logging_application_log_level = "INFO"
 
+  attach_tracing_policy = true
+
   attach_policy = true
   policy        = "arn:aws:iam::aws:policy/CloudWatchLambdaApplicationSignalsExecutionRolePolicy"
 }
@@ -266,10 +268,11 @@ on it:
 
 ```python
 for record in event.get("Records", []):
-    order = Order.from_message_body(record["body"])
-
     with tracer.start_as_current_span("process_message") as span:
         span.set_attribute("message.id", record["messageId"])
+
+        # Parsed inside the span, so an unreadable message fails the span
+        order = Order.from_message_body(record["body"])
         span.set_attribute("order.id", order.id)
         span.set_attribute("aws.xray.annotations", ["order.id"])
 

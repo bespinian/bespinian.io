@@ -51,11 +51,11 @@ accounts.
 CloudWatch offers
 [three ways to monitor across accounts](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch-Cross-Account-Methods.html):
 
-| Option                                | How it works                                                            | Scope                          |
-| ------------------------------------- | ----------------------------------------------------------------------- | ------------------------------ |
-| **Cross-account observability (OAM)** | Shares metrics and logs in place; copies traces (first copy free)       | One Region                     |
-| Cross-account cross-Region console    | Switches into source accounts through an IAM role                       | Metrics and traces, any Region |
-| Centralization rules                  | Copy logs and metrics to a central account; storage is charged per copy | Any Region                     |
+| Option                                | How it works                                                                  | Scope                          |
+| ------------------------------------- | ----------------------------------------------------------------------------- | ------------------------------ |
+| **Cross-account observability (OAM)** | Shares metrics and logs in place; copies traces (first copy free)             | One Region                     |
+| Cross-account cross-Region console    | Switches into source accounts through an IAM role                             | Metrics and traces, any Region |
+| Centralization rules                  | Copy logs and metrics to a central account; first copy free, backup copy paid | Any Region                     |
 
 This post uses OAM: logs and metrics are not stored twice, traces are included,
 and AWS recommends it within a Region.
@@ -243,7 +243,7 @@ moves into the bucket afterwards.
      to deploy StackSets across all workload accounts
    - **Service Control Policy (SCP)**: Restricts StackSet execution roles to the
      workloads OU only
-   - **S3 bucket**: For storing the terraform state
+   - **S3 bucket**: For storing the Terraform state
 
 2. Add the S3 backend. Every root ships a `backend_override.tf.example`:
 
@@ -564,11 +564,9 @@ AWS Organization (r-coffee)
 │   ├── dev OU
 │   │   ├── coffeeshop-order-dev
 │   │   └── coffeeshop-barista-dev
-│   ├── staging OU
-│   │   ├── coffeeshop-order-staging
-│   │   └── coffeeshop-barista-staging
-│   └── prod OU
-│       └── ...
+│   └── staging OU
+│       ├── coffeeshop-order-staging
+│       └── coffeeshop-barista-staging
 │
 └── shared-services OU
     └── observability (Delegated Admin) <-- The Central Monitoring Hub
