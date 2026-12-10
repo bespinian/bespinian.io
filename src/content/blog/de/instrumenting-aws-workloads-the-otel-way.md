@@ -1,7 +1,7 @@
 ---
 title: "AWS-Workloads auf die OTel-Art instrumentieren"
 author: Denis Kovachevich
-pubDate: 2026-12-15
+pubDate: 2026-12-10
 tags:
   [
     "opentelemetry",
@@ -16,10 +16,7 @@ description:
   Bestellung über eine SQS-Queue und eine Account-Grenze hinweg und finde sie
   über ihre Bestell-ID wieder."
 image: ../../../assets/blog/coffee-handoff.jpg
-draft: true
 ---
-
-<!-- "draft: true" entfernen und pubDate setzen, sobald der Beitrag bereit ist. -->
 
 In [No Account Left Behind](/de/blog/no-account-left-behind/) haben wir jeden
 Workload-Account mit einem zentralen Observability-Account verlinkt. Die
