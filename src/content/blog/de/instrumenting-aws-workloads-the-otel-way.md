@@ -62,9 +62,9 @@ Am Ende dieses Beitrags kannst du im Observability-Account:
 - Eigene Metriken wie `orders.created` lesen, aufgeschlüsselt nach Kaffeesorte.
 - Logzeilen lesen, die die Trace-ID tragen.
 
-Der OAM-Link aus Teil 1 transportiert all das. Zwei Dinge kommen hinzu:
-[Transaction Search](#transaction-search), das jedes Span-Attribut durchsuchbar
-macht, und das Teilen der Application-Signals-Services.
+Der OAM-Link aus Teil 1 transportiert all das. Zwei Dinge kommen beim Link
+hinzu: [Transaction Search](#transaction-search), das jedes Span-Attribut
+durchsuchbar macht, und das Teilen der Application-Signals-Services.
 
 ## Was sich seit Teil 1 geändert hat
 
@@ -103,7 +103,7 @@ Zwei Python-Services ersetzen das Platzhalter-Lambda:
 AWS veröffentlicht zwei Layer-Familien für Python. Wir verwenden die neuere, den
 [AWS Lambda Layer for OpenTelemetry](https://aws-otel.github.io/docs/getting-started/lambda):
 
-- Er instrumentiert die Funktion und ihre AWS-SDK-Aufrufe automatisch.
+- Er instrumentiert die Funktion und ihre AWS-SDK-Calls automatisch.
 - Er enthält keinen Collector. Spans gelangen über den Agent, den Lambda ohnehin
   betreibt, zu X-Ray; du musst also keine Collector-Konfiguration ausliefern.
 - Er unterstützt Application Signals von Haus aus.
@@ -120,7 +120,7 @@ module "lambda" {
   environment_variables = {
     AWS_LAMBDA_EXEC_WRAPPER = "/opt/otel-instrument"
 
-    # Jeden Aufruf tracen
+    # Jeden Aufruf aufzeichnen
     OTEL_TRACES_SAMPLER = "always_on"
 
     # Eigene Metriken als EMF-Log-Events, in einem nach der Funktion benannten Namespace
@@ -135,6 +135,8 @@ module "lambda" {
   tracing_mode                  = "Active"
   logging_log_format            = "JSON"
   logging_application_log_level = "INFO"
+
+  attach_tracing_policy = true
 
   attach_policy = true
   policy        = "arn:aws:iam::aws:policy/CloudWatchLambdaApplicationSignalsExecutionRolePolicy"
@@ -274,10 +276,11 @@ und setzt die Bestell-ID darauf:
 
 ```python
 for record in event.get("Records", []):
-    order = Order.from_message_body(record["body"])
-
     with tracer.start_as_current_span("process_message") as span:
         span.set_attribute("message.id", record["messageId"])
+
+        # Im Span geparst, damit eine unlesbare Nachricht den Span fehlschlagen lässt
+        order = Order.from_message_body(record["body"])
         span.set_attribute("order.id", order.id)
         span.set_attribute("aws.xray.annotations", ["order.id"])
 
@@ -583,7 +586,7 @@ for i in 1 2 3 4 5; do
 done; wait
 ```
 
-Fünf Bestellungen erzeugen fünf Order-Traces. Die Anzahl der Barista-Traces
+Fünf Bestellungen erzeugen fünf Bestell-Traces. Die Anzahl der Barista-Traces
 hängt davon ab, wie SQS die Nachrichten bündelt: Ein Aufruf nimmt bis zu 10
 davon entgegen. In unserem Durchlauf hat ein Barista-Aufruf drei Bestellungen
 verarbeitet. Bei dir wird es anders aussehen.
@@ -667,7 +670,7 @@ bleiben für ihn also leer. Die andere schreibt der Layer als
 OpenTelemetry-Record, und diese trägt `traceId` und `spanId`.
 
 Das Duplikat ist zu erwarten: Lambda und der Layer schreiben jeweils denselben
-Log-Aufruf. AWS dokumentiert das als die Option mit der besten Performance und
+Log-Call. AWS dokumentiert das als die Option mit der besten Performance und
 eine separate Log Group für die OpenTelemetry-Records als
 [die Alternative](https://aws-otel.github.io/docs/getting-started/lambda#logs-exporter).
 

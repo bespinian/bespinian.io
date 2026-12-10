@@ -55,11 +55,11 @@ manuelles Setup für neue Accounts.
 CloudWatch bietet
 [drei Wege für accountübergreifendes Monitoring](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch-Cross-Account-Methods.html):
 
-| Option                                | Funktionsweise                                                                           | Umfang                                |
-| ------------------------------------- | ---------------------------------------------------------------------------------------- | ------------------------------------- |
-| **Cross-Account-Observability (OAM)** | Teilt Metriken und Logs, ohne sie zu kopieren; kopiert Traces (erste Kopie kostenlos)    | Eine Region                           |
-| Cross-Account-Cross-Region-Konsole    | Wechselt über eine IAM-Rolle in die Source Accounts                                      | Metriken und Traces, beliebige Region |
-| Centralization Rules                  | Kopieren Logs und Metriken in einen zentralen Account; Storage wird pro Kopie verrechnet | Beliebige Region                      |
+| Option                                | Funktionsweise                                                                                             | Umfang                                |
+| ------------------------------------- | ---------------------------------------------------------------------------------------------------------- | ------------------------------------- |
+| **Cross-Account-Observability (OAM)** | Teilt Metriken und Logs, ohne sie zu kopieren; kopiert Traces (erste Kopie kostenlos)                      | Eine Region                           |
+| Cross-Account-Cross-Region-Konsole    | Wechselt über eine IAM-Rolle in die Source Accounts                                                        | Metriken und Traces, beliebige Region |
+| Centralization Rules                  | Kopieren Logs und Metriken in einen zentralen Account; erste Kopie kostenlos, Backup-Kopie kostenpflichtig | Beliebige Region                      |
 
 Dieser Beitrag verwendet OAM: Logs und Metriken werden nicht doppelt
 gespeichert, Traces sind dabei, und AWS empfiehlt es innerhalb einer Region.
@@ -576,11 +576,9 @@ AWS Organization (r-coffee)
 │   ├── dev OU
 │   │   ├── coffeeshop-order-dev
 │   │   └── coffeeshop-barista-dev
-│   ├── staging OU
-│   │   ├── coffeeshop-order-staging
-│   │   └── coffeeshop-barista-staging
-│   └── prod OU
-│       └── ...
+│   └── staging OU
+│       ├── coffeeshop-order-staging
+│       └── coffeeshop-barista-staging
 │
 └── shared-services OU
     └── observability (Delegated Admin) <-- der zentrale Monitoring-Hub
