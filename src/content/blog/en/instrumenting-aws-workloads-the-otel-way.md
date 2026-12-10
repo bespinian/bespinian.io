@@ -1,7 +1,7 @@
 ---
 title: "Instrumenting AWS Workloads the OTel Way"
 author: Denis Kovachevich
-pubDate: 2026-12-15
+pubDate: 2026-12-10
 tags:
   [
     "opentelemetry",
@@ -15,10 +15,7 @@ description:
   "Instrument two Lambda services with OpenTelemetry, follow one order across an
   SQS queue and an account boundary, and find it again by its order ID."
 image: ../../../assets/blog/coffee-handoff.jpg
-draft: true
 ---
-
-<!-- Remove "draft: true" and set pubDate when the post is ready. -->
 
 In [No Account Left Behind](/en/blog/no-account-left-behind/) we linked every
 workload account to a central Observability account. The accounts were
