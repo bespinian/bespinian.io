@@ -1,0 +1,153 @@
+---
+import { Image } from "astro:assets";
+import Link from "./Link.astro";
+import { useI18n } from "../i18n/utils";
+import keeraLogo from "../assets/keera.svg";
+import keeraMascot from "../assets/keera-mascot.webp";
+
+const { t } = useI18n(Astro.url);
+
+const features = [
+  { name: "Gateway", description: t("keera.gateway") },
+  { name: "Chat", description: t("keera.chat") },
+  { name: "Agents", description: t("keera.agents") },
+  { name: "Engine", description: t("keera.engine") },
+];
+---
+
+<section aria-labelledby="keera">
+  <div class="content">
+    <div class="intro">
+      <p class="eyebrow">
+        <img src={keeraLogo.src} alt="" width="32" height="32" />
+        {t("keera.eyebrow")}
+      </p>
+      <h2 id="keera">{t("keera.title")}</h2>
+      <p class="description">{t("keera.description")}</p>
+      <Link href={t("keera.url")} secondary target="_blank">
+        {t("keera.cta")}
+      </Link>
+    </div>
+
+    <ul class="features">
+      {features.map((feature) => (
+        <li>
+          <h3>Keera {feature.name}</h3>
+          <p>{feature.description}</p>
+        </li>
+      ))}
+    </ul>
+  </div>
+
+  <!-- The artwork is cropped at the waist, so it stands on the section's
+       bottom edge: the section has no bottom padding for that reason. -->
+  <Image
+    src={keeraMascot}
+    alt={t("keera.imageAlt")}
+    widths={[400, 640, 875]}
+    sizes="(min-width: 80rem) 36rem, 24rem"
+    class="mascot"
+  />
+</section>
+
+<style>
+  section {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--spacing-lg);
+    padding: var(--spacing-xl) var(--spacing-md) 0;
+    background-color: var(--color-background-primary);
+    color: var(--color-secondary);
+  }
+
+  .content {
+    display: grid;
+    gap: var(--spacing-lg);
+  }
+
+  .eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin: 0 0 var(--spacing-sm);
+    font-size: 1.1rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+
+  .eyebrow img {
+    width: 2rem;
+    height: 2rem;
+  }
+
+  h2 {
+    margin: 0 0 var(--spacing-md);
+    font-size: 2rem;
+  }
+
+  .description {
+    margin: 0 0 var(--spacing-md);
+    max-width: 40rem;
+    font-size: 1.2rem;
+    line-height: 1.6;
+  }
+
+  .features {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--spacing-md);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .features li {
+    padding: var(--spacing-md);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: var(--card-border-radius);
+  }
+
+  h3 {
+    margin: 0 0 0.5rem;
+    font-size: 1.3rem;
+  }
+
+  .features p {
+    margin: 0;
+    line-height: 1.5;
+  }
+
+  .mascot {
+    display: block;
+    justify-self: center;
+    width: 100%;
+    max-width: 24rem;
+    height: auto;
+  }
+
+  @media (min-width: 48rem) {
+    h2 {
+      font-size: 3rem;
+    }
+
+    .features {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (min-width: 80rem) {
+    section {
+      grid-template-columns: 3fr 2fr;
+    }
+
+    .content {
+      padding-bottom: var(--spacing-xl);
+    }
+
+    .mascot {
+      align-self: end;
+      max-width: 36rem;
+    }
+  }
+</style>

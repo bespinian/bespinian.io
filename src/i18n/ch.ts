@@ -81,6 +81,23 @@ const ts = {
   "whatwedo.team.description":
     "Mir si es Team vo erfahrne Engineers, wo mit Lideschaft modärni Cloud-Lösige entwickle. Mit Sitz i dr Schwiiz hei mir starchi technischi Fähigkeite u verstöh gschäftlechi Aforderige. Mir modernisiere nid nur dini Apps - mir verändere d Arbeitswiis vo dine Teams.",
 
+  // Keera Section
+  "keera.url": "https://keera.ch/",
+  "keera.eyebrow": "Üses Produkt",
+  "keera.title": "Keera: di souveräni Schwiizer KI-Plattform",
+  "keera.description":
+    "Chat, Agents u Modell-Inferenz hinter eim Gateway, entwicklet vo üs z Bärn. Bruuch i dr Schwiiz ghosteti Open-Weight-Modeu näbe Frontier-Modeu, mit Budgets, Dateflussregle u emne Audit-Log für jedi Aafrag.",
+  "keera.gateway": "Ei OpenAI- u Anthropic-kompatible Ändpunkt vor aune Modeu.",
+  "keera.chat":
+    "E Assistänt im Browser, wo nume d Modeu aabietet, wo dini Organisation freigit.",
+  "keera.agents":
+    "KI-Agents, wo Büetz us Teams, Slack oder emne Board übernäh, jede i sire eigete Sandbox.",
+  "keera.engine":
+    "Betribt offeni Modeu uf Kubernetes, uf Schwiizer GPUs oder i dim eigete Cluster.",
+  "keera.cta": "Uf keera.ch",
+  "keera.imageAlt":
+    "Keera, ds Maskottli vo dr Plattform, i dr Rüschtig mit ufegstreckter Fuuscht",
+
   // Footer
   "footer.copyright": "© bespinian {year}",
   "footer.tagline":
