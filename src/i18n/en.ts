@@ -82,6 +82,23 @@ const en = {
   "whatwedo.team.description":
     "We are a team of skilled engineers who love building cloud solutions. Based in Switzerland, we have strong tech skills and understand business needs. We don't just modernize your apps-we help your teams work better.",
 
+  // Keera Section (our own product, hosted on its own site)
+  "keera.url": "https://keera.ch/en/",
+  "keera.eyebrow": "Our product",
+  "keera.title": "Keera: the sovereign Swiss AI platform",
+  "keera.description":
+    "Chat, agents and model inference behind one gateway, built by us in Bern. Use open-weight models hosted in Switzerland alongside frontier models, with budgets, data-flow rules and an audit log for every request.",
+  "keera.gateway":
+    "One OpenAI- and Anthropic-compatible endpoint in front of every model.",
+  "keera.chat":
+    "A browser assistant that offers only the models your organisation approves.",
+  "keera.agents":
+    "AI agents that take on work from Teams, Slack or a board, each in its own sandbox.",
+  "keera.engine":
+    "Runs open models on Kubernetes, on Swiss GPUs or in your own cluster.",
+  "keera.cta": "Visit keera.ch",
+  "keera.imageAlt": "Keera, the platform's mascot, in armour raising a fist",
+
   // Footer
   "footer.copyright": "© bespinian {year}",
   "footer.imprint": "Imprint",

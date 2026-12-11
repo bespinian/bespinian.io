@@ -82,6 +82,24 @@ const de = {
   "whatwedo.team.description":
     "Wir sind ein Team erfahrener Engineers, die mit Leidenschaft moderne Cloud-Lösungen entwickeln. Mit Sitz in der Schweiz kombinieren wir fundierte technische Expertise mit tiefem Verständnis für geschäftliche Anforderungen. Wir modernisieren nicht nur eure Apps - wir verändern die Arbeitsweise deiner Teams.",
 
+  // Keera Section
+  "keera.url": "https://keera.ch/",
+  "keera.eyebrow": "Unser Produkt",
+  "keera.title": "Keera: die souveräne Schweizer KI-Plattform",
+  "keera.description":
+    "Chat, Agents und Modell-Inferenz hinter einem Gateway, entwickelt von uns in Bern. Nutze in der Schweiz gehostete Open-Weight-Modelle neben Frontier-Modellen, mit Budgets, Datenflussregeln und einem Audit-Log für jede Anfrage.",
+  "keera.gateway":
+    "Ein OpenAI- und Anthropic-kompatibler Endpunkt vor allen Modellen.",
+  "keera.chat":
+    "Ein Assistent im Browser, der nur die Modelle anbietet, die deine Organisation freigibt.",
+  "keera.agents":
+    "KI-Agents, die Arbeit aus Teams, Slack oder einem Board übernehmen, jeder in seiner eigenen Sandbox.",
+  "keera.engine":
+    "Betreibt offene Modelle auf Kubernetes, auf Schweizer GPUs oder in deinem eigenen Cluster.",
+  "keera.cta": "Zu keera.ch",
+  "keera.imageAlt":
+    "Keera, das Maskottchen der Plattform, in Rüstung mit erhobener Faust",
+
   // Footer
   "footer.copyright": "© bespinian {year}",
   "footer.tagline":

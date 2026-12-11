@@ -38,6 +38,8 @@ const mainItems: MenuItem[] = [
       href: translatePath(`/services/${service.id}`),
     })),
   },
+  // Our own product, which lives on its own site.
+  { label: "Keera", href: t("keera.url") },
   { label: t("nav.customers"), href: translatePath("/customers") },
   {
     label: t("nav.about"),
