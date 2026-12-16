@@ -4,9 +4,8 @@ The bespinian website reachable at [bespinian.io](https://bespinian.io)
 
 ## Setup
 
-The project uses a [Nix Flake](https://wiki.nixos.org/wiki/Flakes). To get
-started, install Nix and run `nix develop`. This will provide you with a shell
-and all the necessary tools to run and develop the app.
+You need [Node.js](https://nodejs.org) 22.23.4 or newer. Run `npm install` to
+install the dependencies.
 
 ## 🚀 Project Structure
 

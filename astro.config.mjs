@@ -81,7 +81,6 @@ export default defineConfig({
         !page.includes("/blog/tags") &&
         page !== `${SITE}/` &&
         !isUntranslatedCopy(page),
-      customPages: [],
       serialize(item) {
         // Set priority and changefreq based on URL patterns
         if (item.url.match(/\/(en|de)\/?$/)) {
