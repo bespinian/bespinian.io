@@ -129,6 +129,8 @@ const en = {
   "blog.subtitle": "Tips, guides, and best practices to work with cloud tech",
   "blog.empty": "No blog posts yet. Check back soon!",
   "blog.allPosts": "All Posts",
+  "blog.enlargeImage": "Enlarge image",
+  "blog.closeImage": "Close",
 
   // Customers Page
   "customers.page.title": "Our Customers",

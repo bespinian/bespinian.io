@@ -7,6 +7,7 @@ import { useI18n } from "../../../i18n/utils";
 import { formatDate } from "../../../lib/formatters";
 import Tag from "../../../components/Tag.astro";
 import CtaBanner from "../../../components/CtaBanner.astro";
+import ImageLightbox from "../../../components/ImageLightbox.astro";
 import rss from "../../../assets/rss.svg";
 
 export async function getStaticPaths() {
@@ -99,6 +100,8 @@ const ogImage = (await getImage({ src: post.data.image, width: 1200 })).src;
       RSS
     </a>
   </div>
+
+  <ImageLightbox slot="footer" />
 </ContentDetailPage>
 
 <style>

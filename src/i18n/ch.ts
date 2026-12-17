@@ -127,6 +127,8 @@ const ts = {
   "blog.subtitle": "Tipps, Aleitige u Best Practices für modärni Cloud-Büetz",
   "blog.empty": "No keni Blog-Artikel verfüegbar. Lueg gly mau wieder ine!",
   "blog.allPosts": "Alle Artikel",
+  "blog.enlargeImage": "Bild vergrössere",
+  "blog.closeImage": "Zuemache",
 
   // Customers Page
   "customers.page.title": "Üsi Chunde",
